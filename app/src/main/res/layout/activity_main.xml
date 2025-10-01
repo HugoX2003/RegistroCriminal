@@ -4,5 +4,5 @@
     android:id="@+id/contenedor_fragmento"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:name="com.dapm.registrocriminal.presentacion.CrimenFragment"
+    android:name="com.dapm.registrocriminal.presentacion.ListaCrimenesFragment"
     tools:context=".MainActivity" />
