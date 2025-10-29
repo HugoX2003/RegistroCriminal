@@ -2,6 +2,8 @@ package com.dapm.registrocriminal.presentacion
 
 import android.os.Bundle
 import android.view.LayoutInflater
+// DESAFÍO: Importación de DateFormat para formatear fechas personalizadas
+import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doOnTextChanged
@@ -45,11 +47,14 @@ class CrimenFragment : Fragment() {
         }
 
         binding.btnFechaCrimen.apply {
-            text = crimen.fecha.toString()
-            isEnabled = false
+            // DESAFÍO: Formato personalizado de fecha usando android.text.format.DateFormat
+            // Antes: text = crimen.fecha.toString() (mostraba Timestamp completo)
+            // Ahora: formato legible dd/MM/yyyy HH:mm (ejemplo: 28/10/2025 14:30)
+            text = DateFormat.format("dd/MM/yyyy HH:mm", crimen.fecha)
         }
 
         binding.chkCrimenResuelto.setOnCheckedChangeListener { _, seleccionado ->
+            crimen = crimen.copy(resuelto = seleccionado)
             crimen = crimen.copy(resuelto = seleccionado)
         }
     }
